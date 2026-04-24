@@ -1,0 +1,22 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("sales.csv")
+
+df["name"] = df["name"].str.strip().str.lower().str.title()
+df["sales"] = df["sales"].fillna(0)
+df = df.drop_duplicates()
+
+print("Clean Data:\n", df)
+
+print("Total Sales:", df["sales"].sum())
+print("Average Sales:", df["sales"].mean())
+
+group = df.groupby("product")["sales"].sum()
+print(group)
+
+plt.bar(group.index, group.values)
+plt.title("Product Sales")
+plt.xlabel("Product")
+plt.ylabel("Sales")
+plt.show()

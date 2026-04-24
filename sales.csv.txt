@@ -1,0 +1,6 @@
+name,product,sales
+" Guffran ",Laptop,50000
+"ali",Mobile,20000
+"ROHIT ",Laptop,45000
+"Ali",Mobile,20000
+"Rahul",Tablet,
